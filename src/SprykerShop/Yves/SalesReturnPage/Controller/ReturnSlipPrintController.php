@@ -50,6 +50,7 @@ class ReturnSlipPrintController extends AbstractReturnController
 
         return [
             'return' => $this->sortReturnItemByOrderReference($returnTransfer),
+            'returnBarcode' => $this->getFactory()->getBarcodeService()->generateBarcode($returnTransfer->getReturnReferenceOrFail()),
         ];
     }
 

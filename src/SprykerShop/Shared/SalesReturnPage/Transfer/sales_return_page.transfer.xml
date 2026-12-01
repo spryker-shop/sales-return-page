@@ -177,4 +177,9 @@
         <property name="name" type="string"/>
     </transfer>
 
+    <transfer name="BarcodeResponse">
+        <property name="encoding" type="string"/>
+        <property name="code" type="string"/>
+    </transfer>
+
 </transfers>

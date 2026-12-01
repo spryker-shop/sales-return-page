@@ -5,11 +5,11 @@
     "license": "proprietary",
     "require": {
         "php": ">=8.3",
-        "spryker-shop/barcode-widget": "^1.0.0",
         "spryker-shop/customer-reorder-widget-extension": "^1.2.0",
         "spryker-shop/sales-return-page-extension": "^1.0.0",
         "spryker-shop/shop-ui": "^1.101.0 || ^2.0.0",
         "spryker/application": "^3.8.0",
+        "spryker/barcode": "^1.0.0",
         "spryker/customer": "^7.19.0",
         "spryker/kernel": "^3.52.0",
         "spryker/sales": "^11.0.0",
@@ -31,6 +31,7 @@
         "spryker-shop/customer-page": "Use this module when you want to use CustomerNavigationWidget",
         "spryker-shop/merchant-sales-return-widget": "Use this module if you want to use the MerchantSalesReturnCreateFormWidget.",
         "spryker-shop/merchant-widget": "Use this module if you want to use the SoldbyMerchantWidget.",
+        "spryker-shop/product-barcode-widget": "Use this module if you want to use the ProductBarcodeWidget.",
         "spryker-shop/sales-configurable-bundle-widget": "Use this module when you want to use OrderItemsConfiguredBundleWidget",
         "spryker-shop/sales-product-bundle-widget": "Use this module when you want to use ProductBundleSalesReturnPageFormExpanderPlugin",
         "spryker-shop/sales-product-configuration-widget": "Add the module if you want to use ProductConfigurationOrderItemDisplayWidget.",
@@ -62,5 +63,8 @@
         "allow-plugins": {
             "dealerdirect/phpcodesniffer-composer-installer": true
         }
+    },
+    "conflict": {
+        "spryker-shop/product-barcode-widget": "<1.3.0"
     }
 }

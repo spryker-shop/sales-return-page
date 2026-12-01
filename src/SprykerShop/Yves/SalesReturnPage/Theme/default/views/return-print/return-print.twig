@@ -1,4 +1,5 @@
 {# @var data.return \Generated\Shared\Transfer\ReturnTransfer #}
+{# @var data.returnBarcode \Generated\Shared\Transfer\BarcodeResponseTransfer #}
 {# @var returnItem \Generated\Shared\Transfer\ReturnItemTransfer #}
 {# @var returnItem.orderItem \Generated\Shared\Transfer\ItemTransfer #}
 
@@ -6,6 +7,7 @@
 
 {% define data = {
     return: _view.return,
+    returnBarcode: _view.returnBarcode,
 } %}
 
 {% set orderReferences = [] %}
@@ -34,7 +36,7 @@
                 </div>
 
                 <div>
-                    {% widget 'BarcodeWidget' args [data.return.returnReference] only %}{% endwidget %}
+                    <img src="{{ data.returnBarcode.encoding }},{{ data.returnBarcode.code }}" alt="">
                 </div>
             </div>
         {% endblock %}
@@ -79,12 +81,14 @@
                             {% block productItem %}
                                 <tr>
                                     <td class="{{ noBottomBorderClass }}">
-                                        {% widget 'BarcodeWidget' args [orderItem.sku] only %}
-                                            {% block body %}
-                                                {% set imageClass = 'return-slip-barcode-image' %}
-                                                {{ parent() }}
-                                            {% endblock %}
-                                        {% endwidget %}
+                                        {% if widgetExists('ProductBarcodeWidget') %}
+                                            {% widget 'ProductBarcodeWidget' args [orderItem.sku] only %}
+                                                {% block body %}
+                                                    {% set imageClass = 'return-slip-barcode-image' %}
+                                                    {{ parent() }}
+                                                {% endblock %}
+                                            {% endwidget %}
+                                        {% endif %}
                                     </td>
                                     <td class="{{ noBottomBorderClass }}">
                                         {{ orderItem.sku }}
@@ -170,12 +174,14 @@
 
                                 <tr>
                                     <td class="no-bottom-border">
-                                        {% widget 'BarcodeWidget' args [bundleProduct.sku] only %}
-                                            {% block body %}
-                                                {% set imageClass = 'return-slip-barcode-image' %}
-                                                {{ parent() }}
-                                            {% endblock %}
-                                        {% endwidget %}
+                                        {% if widgetExists('ProductBarcodeWidget') %}
+                                            {% widget 'ProductBarcodeWidget' args [bundleProduct.sku] only %}
+                                                {% block body %}
+                                                    {% set imageClass = 'return-slip-barcode-image' %}
+                                                    {{ parent() }}
+                                                {% endblock %}
+                                            {% endwidget %}
+                                        {% endif %}
                                     </td>
                                     <td class="no-bottom-border">
                                         {{ bundleProduct.sku }}
@@ -301,12 +307,14 @@
 
                                         <tr>
                                             <td class="no-top-border {{ noBottomBorderClass }}">
-                                                {% widget 'BarcodeWidget' args [product.sku] only %}
-                                                    {% block body %}
-                                                        {% set imageClass = 'return-slip-barcode-image' %}
-                                                        {{ parent() }}
-                                                    {% endblock %}
-                                                {% endwidget %}
+                                                {% if widgetExists('ProductBarcodeWidget') %}
+                                                    {% widget 'ProductBarcodeWidget' args [product.sku] only %}
+                                                        {% block body %}
+                                                            {% set imageClass = 'return-slip-barcode-image' %}
+                                                            {{ parent() }}
+                                                        {% endblock %}
+                                                    {% endwidget %}
+                                                {% endif %}
                                             </td>
                                             <td class="no-top-border {{ noBottomBorderClass }}">
                                                 {{ product.sku }}

@@ -8,6 +8,7 @@
 namespace SprykerShop\Yves\SalesReturnPage;
 
 use Generated\Shared\Transfer\OrderTransfer;
+use Spryker\Service\Barcode\BarcodeServiceInterface;
 use Spryker\Shared\Application\ApplicationConstants;
 use Spryker\Yves\Kernel\AbstractFactory;
 use SprykerShop\Yves\SalesReturnPage\Dependency\Client\SalesReturnPageToCustomerClientInterface;
@@ -102,6 +103,11 @@ class SalesReturnPageFactory extends AbstractFactory
     public function getStoreClient(): SalesReturnPageToStoreClientInterface
     {
         return $this->getProvidedDependency(SalesReturnPageDependencyProvider::CLIENT_STORE);
+    }
+
+    public function getBarcodeService(): BarcodeServiceInterface
+    {
+        return $this->getProvidedDependency(SalesReturnPageDependencyProvider::SERVICE_BARCODE);
     }
 
     public function getSalesReturnSearchClient(): SalesReturnPageToSalesReturnSearchClientInterface

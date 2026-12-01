@@ -7,6 +7,7 @@
 
 namespace SprykerShop\Yves\SalesReturnPage;
 
+use Spryker\Service\Barcode\BarcodeServiceInterface;
 use Spryker\Yves\Kernel\AbstractBundleDependencyProvider;
 use Spryker\Yves\Kernel\Container;
 use SprykerShop\Yves\SalesReturnPage\Dependency\Client\SalesReturnPageToCustomerClientBridge;
@@ -20,35 +21,19 @@ use SprykerShop\Yves\SalesReturnPage\Dependency\Client\SalesReturnPageToStoreCli
  */
 class SalesReturnPageDependencyProvider extends AbstractBundleDependencyProvider
 {
-    /**
-     * @var string
-     */
-    public const CLIENT_SALES_RETURN = 'CLIENT_SALES_RETURN';
+    public const string CLIENT_SALES_RETURN = 'CLIENT_SALES_RETURN';
 
-    /**
-     * @var string
-     */
-    public const CLIENT_SALES_RETURN_SEARCH = 'CLIENT_SALES_RETURN_SEARCH';
+    public const string CLIENT_SALES_RETURN_SEARCH = 'CLIENT_SALES_RETURN_SEARCH';
 
-    /**
-     * @var string
-     */
-    public const CLIENT_CUSTOMER = 'CLIENT_CUSTOMER';
+    public const string CLIENT_CUSTOMER = 'CLIENT_CUSTOMER';
 
-    /**
-     * @var string
-     */
-    public const CLIENT_SALES = 'CLIENT_SALES';
+    public const string CLIENT_SALES = 'CLIENT_SALES';
 
-    /**
-     * @var string
-     */
-    public const CLIENT_STORE = 'CLIENT_STORE';
+    public const string CLIENT_STORE = 'CLIENT_STORE';
 
-    /**
-     * @var string
-     */
-    public const PLUGINS_RETURN_CREATE_FORM_HANDLER = 'PLUGINS_RETURN_CREATE_FORM_HANDLER';
+    public const string SERVICE_BARCODE = 'SERVICE_BARCODE';
+
+    public const string PLUGINS_RETURN_CREATE_FORM_HANDLER = 'PLUGINS_RETURN_CREATE_FORM_HANDLER';
 
     public function provideDependencies(Container $container): Container
     {
@@ -59,6 +44,7 @@ class SalesReturnPageDependencyProvider extends AbstractBundleDependencyProvider
         $container = $this->addSalesClient($container);
         $container = $this->addCustomerClient($container);
         $container = $this->addStoreClient($container);
+        $container = $this->addBarcodeService($container);
 
         $container = $this->addReturnCreateFormHandlerPlugins($container);
 
@@ -104,6 +90,15 @@ class SalesReturnPageDependencyProvider extends AbstractBundleDependencyProvider
             return new SalesReturnPageToStoreClientBridge(
                 $container->getLocator()->store()->client(),
             );
+        });
+
+        return $container;
+    }
+
+    protected function addBarcodeService(Container $container): Container
+    {
+        $container->set(static::SERVICE_BARCODE, function (Container $container): BarcodeServiceInterface {
+            return $container->getLocator()->barcode()->service();
         });
 
         return $container;
