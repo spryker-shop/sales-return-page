@@ -20,6 +20,7 @@
         "spryker/twig": "^3.18.0"
     },
     "require-dev": {
+        "spryker-feature/product-experience-management": "*",
         "spryker-shop/customer-page": "*",
         "spryker-shop/sales-configurable-bundle-widget": "*",
         "spryker-shop/sales-product-bundle-widget": "*",
@@ -28,6 +29,7 @@
         "spryker/testify": "*"
     },
     "suggest": {
+        "spryker-feature/product-experience-management": "If you want to show the customer item number of the buyer on the order items.",
         "spryker-shop/customer-page": "Use this module when you want to use CustomerNavigationWidget",
         "spryker-shop/merchant-sales-return-widget": "Use this module if you want to use the MerchantSalesReturnCreateFormWidget.",
         "spryker-shop/merchant-widget": "Use this module if you want to use the SoldbyMerchantWidget.",

@@ -84,6 +84,7 @@
         <property name="currencyIsoCode" type="string"/>
         <property name="fkSalesOrder" type="int"/>
         <property name="returnPolicyMessages" type="Message[]" singular="returnPolicyMessage"/>
+        <property name="customerItemNumber" type="string" strict="true"/>
     </transfer>
 
     <transfer name="ProductOption">

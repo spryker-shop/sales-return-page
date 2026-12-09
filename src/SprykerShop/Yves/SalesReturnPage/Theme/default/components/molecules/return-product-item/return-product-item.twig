@@ -52,6 +52,12 @@
                                 <small class="{{ skuClass }}">
                                     {{ 'return_page.item_sku' | trans }} {{ data.item.sku }}
                                 </small>
+
+                                {% include molecule('customer-item-number', 'ProductExperienceManagement') ignore missing with {
+                                    data: {
+                                        customerItemNumber: data.item.customerItemNumber,
+                                    },
+                                } only %}
                             {% endblock %}
 
                             {% block productConfiguration %}
